@@ -189,3 +189,6 @@ WHERE id_article = 7
 DELETE FROM article 
 WHERE id_article = 21
 
+/*-----------------------les articles avec le nom de leur categorie-----------------------*/
+
+SELECT article.* ,categorie.nom FROM article INNER JOIN categorie ON article.id_categorie = categorie.id_categorie
