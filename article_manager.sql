@@ -166,3 +166,26 @@ SET nom = 'Sport', description = 'Équipements sportifs, jeux et accessoires de 
 WHERE id_categorie = 1 
 
 /*-----------------------Supprimer une catégorie ne contenant aucun article------------------------*/
+
+
+
+/*-----------------------nouvelle article-----------------------*/
+
+INSERT INTO article (reference, nom, description, prix, quantite, creation_date, id_categorie)
+VALUES ('INF-006','Souris','Atack shark v6 ',15.50,50,'12/15/2026', 1)
+
+/*-----------------------information d'un article-----------------------*/
+
+SELECT * FROM `article` WHERE id_article = 5
+
+/*-----------------------modifier les informations d'un article-----------------------*/
+
+UPDATE article 
+SET prix = 120.50 , quantite = 50, 	id_categorie = 3
+WHERE id_article = 7
+
+/*-----------------------supprimer un article-----------------------*/
+
+DELETE FROM article 
+WHERE id_article = 21
+
