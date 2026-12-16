@@ -166,8 +166,8 @@ SET nom = 'Sport', description = 'Équipements sportifs, jeux et accessoires de 
 WHERE id_categorie = 1 
 
 /*-----------------------Supprimer une catégorie ne contenant aucun article------------------------*/
-
-
+DELETE FROM categorie
+WHERE id_categorie NOT IN (SELECT id_categorie FROM article);
 
 /*-----------------------nouvelle article-----------------------*/
 
@@ -192,3 +192,49 @@ WHERE id_article = 21
 /*-----------------------les articles avec le nom de leur categorie-----------------------*/
 
 SELECT article.* ,categorie.nom FROM article INNER JOIN categorie ON article.id_categorie = categorie.id_categorie
+
+
+/*-----------------------prix est compris entre 100 et 500 DH-----------------------*/
+
+SELECT * FROM article WHERE prix BETWEEN 100 AND 500
+SELECT * FROM article WHERE 100<prix && prix<500
+
+/*-----------------------Stock = 0-----------------------*/
+
+SELECT * FROM article WHERE quantite = 0
+
+/*-----------------------Afficher les articles dont le nom contient un mot-clé donné.----------------------*/
+
+SELECT * FROM article WHERE nom = 'Souris sans fil'
+
+/*-----------------------Afficher les 5 articles les plus chers par ordre décroissant.----------------------*/
+
+SELECT *FROM article ORDER BY prix DESC LIMIT 5;
+
+/*-----------------------nombre total d'articles pour chaque catégorie, y compris les catégories vides----------------------*/
+
+SELECT c.id_categorie , c.nom, COUNT(a.id_article) AS nombre_article
+FROM categorie c
+LEFT JOIN article a ON a.id_categorie = c.id_categorie 
+GROUP BY c.id_categorie, c.nom;
+
+/*-----------------------prix moyen des articles pour chaque catégorie..----------------------*/
+
+SELECT c.id_categorie, c.nom, AVG(a.prix) AS prix_moyen
+FROM categorie c
+LEFT JOIN article a ON a.id_categorie = c.id_categorie
+GROUP BY c.id_categorie, c.nom;
+
+/*-----------------------valeur totale du stock pour chaque catégorie ----------------------*/
+SELECT c.id_categorie, c.nom, SUM(a.prix * a.quantite) AS valeur_stock
+FROM categorie c
+LEFT JOIN article a ON a.id_categorie = c.id_categorie
+GROUP BY c.id_categorie, c.nom;
+
+/*-----------------------Afficher les catégories contenant plus de 3 articles.----------------------*/
+
+SELECT c.id_categorie, c.nom, COUNT(a.id_article) AS nombre_articles
+FROM categorie c
+JOIN article a ON a.id_categorie = c.id_categorie
+GROUP BY c.id_categorie, c.nom
+HAVING COUNT(a.id_article) > 3;
